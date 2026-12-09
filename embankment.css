@@ -1,0 +1,174 @@
+/* embankment.css — оформление страницы «Набережная Мартынова» */
+
+:root {
+    --ink: #1b2430;
+    --ink-soft: #46536b;
+    --accent: #1f6f8b;
+    --accent-dark: #10465a;
+    --paper: #ffffff;
+    --bg: #eef2f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: var(--bg);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image: linear-gradient(180deg, #e3ebf1 0%, #eef2f5 420px);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Шапка ---------- */
+
+header {
+    position: relative;
+    padding: 64px 24px 84px;
+    text-align: center;
+    background: linear-gradient(135deg, #10465a 0%, #1f6f8b 55%, #2f8fa8 100%);
+    overflow: hidden;
+}
+
+/* мягкие блики «на воде» */
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(600px 220px at 15% 10%, rgba(255, 255, 255, 0.16), transparent 70%),
+        radial-gradient(500px 200px at 85% 90%, rgba(255, 255, 255, 0.12), transparent 70%);
+    pointer-events: none;
+}
+
+h1 {
+    position: relative;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 20, 30, 0.25);
+}
+
+/* ---------- Контент ---------- */
+
+main {
+    position: relative;
+    max-width: 880px;
+    margin: -52px auto 48px;
+    padding: 52px 60px 44px;
+    background: var(--paper);
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(16, 45, 60, 0.10), 0 2px 6px rgba(16, 45, 60, 0.05);
+}
+
+section {
+    margin: 0 0 40px;
+}
+
+section:last-child {
+    margin-bottom: 0;
+}
+
+h2 {
+    margin: 0 0 18px;
+    padding-left: 18px;
+    border-left: 4px solid var(--accent);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--accent-dark);
+}
+
+p {
+    margin: 0;
+    text-indent: 30px;
+    font-size: 17px;
+    line-height: 1.75;
+    text-align: justify;
+    hyphens: auto;
+    color: var(--ink-soft);
+}
+
+/* ---------- Список улиц ---------- */
+
+ul {
+    margin: 0;
+    padding-left: 28px;
+    list-style-type: square;
+}
+
+li {
+    margin-bottom: 10px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+}
+
+li:last-child {
+    margin-bottom: 0;
+}
+
+li::marker {
+    color: var(--accent);
+}
+
+/* ---------- Подвал ---------- */
+
+footer {
+    padding: 0 24px 40px;
+    text-align: center;
+}
+
+footer p {
+    text-indent: 0;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    text-align: center;
+    color: #7d8a9c;
+}
+
+/* ---------- Телефоны ---------- */
+
+@media (max-width: 640px) {
+    header {
+        padding: 40px 18px 64px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    main {
+        margin: -40px 14px 32px;
+        padding: 32px 22px 28px;
+        border-radius: 12px;
+    }
+
+    h2 {
+        font-size: 21px;
+        padding-left: 14px;
+    }
+
+    p,
+    li {
+        font-size: 16px;
+    }
+
+    p {
+        text-indent: 24px;
+        text-align: left;
+    }
+}
